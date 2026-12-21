@@ -1,0 +1,47 @@
+{
+  "title": "Competitor YouTube Content Monitor input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "channelUrls": {
+      "title": "Competitor channel URLs",
+      "type": "array",
+      "description": "YouTube channel URLs to benchmark, e.g. https://www.youtube.com/@Revolut",
+      "editor": "requestListSources",
+      "prefill": [
+        { "url": "https://www.youtube.com/@Revolut" },
+        { "url": "https://www.youtube.com/@monzo" }
+      ]
+    },
+    "ownChannel": {
+      "title": "Your channel (optional)",
+      "type": "string",
+      "description": "Your own channel URL or exact channel name. It is highlighted in the report so you can see where you stand.",
+      "editor": "textfield"
+    },
+    "maxVideosPerChannel": {
+      "title": "Max regular videos per channel",
+      "type": "integer",
+      "description": "Newest regular videos to analyse per channel. Hard-capped at 200 to protect your credits.",
+      "default": 20,
+      "minimum": 1,
+      "maximum": 200
+    },
+    "maxShortsPerChannel": {
+      "title": "Max Shorts per channel",
+      "type": "integer",
+      "description": "Newest Shorts to analyse per channel. 0 = skip Shorts.",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 200
+    },
+    "daysBack": {
+      "title": "Only videos from the last N days (optional)",
+      "type": "integer",
+      "description": "Leave empty to take the latest N videos regardless of date. When set, uploads/week is computed over this window.",
+      "minimum": 1,
+      "maximum": 365
+    }
+  },
+  "required": ["channelUrls"]
+}

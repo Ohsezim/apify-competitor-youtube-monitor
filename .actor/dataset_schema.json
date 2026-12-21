@@ -1,0 +1,23 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Videos",
+      "transformation": {
+        "fields": ["channel_name", "title", "url", "published_at", "format", "views", "likes", "comments", "engagement_rate", "views_per_day", "views_vs_channel_median", "is_outlier"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "url": { "format": "link" },
+          "published_at": { "format": "date" },
+          "views": { "format": "number" },
+          "likes": { "format": "number" },
+          "comments": { "format": "number" },
+          "is_outlier": { "format": "boolean" }
+        }
+      }
+    }
+  }
+}

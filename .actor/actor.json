@@ -1,0 +1,13 @@
+{
+  "actorSpecification": 1,
+  "name": "competitor-youtube-monitor",
+  "title": "Competitor YouTube Content Monitor",
+  "description": "Benchmarks competitors' YouTube channels: median views, engagement rate, upload cadence, short-form share and breakout videos. Outputs a dataset, a JSON summary and an HTML report.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}
