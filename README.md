@@ -10,8 +10,8 @@ An Apify Actor that benchmarks competitors' YouTube channels and answers the que
 It doesn't re-implement scraping. It calls the
 [`streamers/youtube-scraper`](https://apify.com/streamers/youtube-scraper) Actor from the Apify Store and adds the analytics layer on top.
 
-![Sample report](docs/report-sample.png)
-*Report built from synthetic sample data (`python demo.py`). A real run's report goes here: see [Results](#results).*
+![Real report: LinkedIn automation tools](docs/report-real-benchmark.png)
+*First real run, 21 Dec 2026: 5 LinkedIn-automation tools, 99 videos. Findings in [Results](#results).*
 
 ## How it works
 
@@ -89,7 +89,32 @@ A run of 5 channels × 20 videos = 100 videos. At the scraper's Free-plan price 
 
 ## Results
 
-<!-- After the first real run: add the report screenshot, the channels you compared, and 2–3 findings. -->
+**First run (21 Dec 2026).** Niche: LinkedIn automation tools, a market I worked in. Channels: Waalaxy, Linked Helper, Expandi, Dux-Soup, Skylead; latest 20 regular videos each (99 total). The run took 5.5 minutes and cost under $0.50 of Apify's free credits.
+
+| Channel | Subscribers | Median views | Median ER | Uploads / week |
+|---|---|---|---|---|
+| Waalaxy | 10,000 | 1,216 | 1.1% | 0.2 |
+| Linked Helper | 8,090 | 740 | **2.8%** | 0.3 |
+| Expandi | 3,300 | 341 | 1.7% | 0.3 |
+| Dux-Soup | 5,000 | 84 | 0.6% | 0.9 |
+| Skylead | 865 | 44 | 0.1% | 0.1 |
+
+**What the data says**
+
+1. **YouTube is an under-used channel in this category.** No one publishes more than about once a week, and median views are in the hundreds. A competitor that commits to video has little competition there.
+2. **Search-intent topics beat product tutorials by an order of magnitude.** Expandi's "12 B2B Lead Gen Strategies for 2026" got 12.8k views against a channel median of 341 (37×). Skylead's "7 Ways to Get LinkedIn Premium Free" got 63k against a median of 44.
+3. **Linked Helper has the most engaged audience** (2.8% median ER, 1.6–2.4× the next channels) but publishes about once a month. The audience is there; the output isn't.
+4. **Posting more doesn't buy reach.** Dux-Soup posts 3–4× more often than anyone else and has the second-lowest median views.
+5. **Reach is not the same as the right audience.** Waalaxy's most-viewed video is a Google AdSense tutorial, which brings views but probably not buyers of a LinkedIn tool.
+
+**Caveats.** "Latest 20 videos" covers different time spans per channel (months for Dux-Soup, years for Skylead). Skylead's channel is 74% short-form, so its long-form median is not comparable and its breakout multiples are inflated by a very low median. Hidden likes would understate ER. With n = 20 per channel, treat these as directional signals, not statistics.
+
+![Breakout videos](docs/report-real-breakouts.png)
+
+<details><summary>Sample report on synthetic data (offline demo)</summary>
+
+![Sample report](docs/report-sample.png)
+</details>
 
 ## Project structure
 
