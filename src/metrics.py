@@ -6,6 +6,7 @@ Output: enriched per-video rows + per-channel benchmark summary.
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, asdict
 from datetime import datetime, timezone
 from statistics import median
@@ -126,11 +127,27 @@ def enrich_video(item: dict, now: datetime, own_channel_urls: set[str] = frozens
         comments=comments,
         engagement_rate=er,
         views_per_day=views_per_day,
-        is_own_channel=bool(own_channel_urls) and (
-            normalize_url(channel_url) in own_channel_urls
-            or (item.get("channelName") or "").strip().lower() in own_channel_urls
-        ),
+        is_own_channel=_is_own(channel_url, item.get("channelName"), own_channel_urls),
     )
+
+
+def _squash(text: str | None) -> str:
+    return re.sub(r"[^a-z0-9]", "", (text or "").lower())
+
+
+def _is_own(channel_url: str | None, channel_name: str | None, own: set[str]) -> bool:
+    """Own channel may be given as URL, @handle URL or name. The scraper returns
+    /channel/UC... URLs, so an @handle is matched against the channel name too."""
+    if not own:
+        return False
+    if channel_url and normalize_url(channel_url) in own:
+        return True
+    name = _squash(channel_name)
+    for o in own:
+        key = _squash(o.split("@", 1)[1].split("/")[0]) if "@" in o else _squash(o)
+        if key and name and (name == key or name.startswith(key)):
+            return True
+    return False
 
 
 def normalize_url(url: str | None) -> str:

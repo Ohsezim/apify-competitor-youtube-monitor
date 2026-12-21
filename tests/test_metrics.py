@@ -70,3 +70,12 @@ def test_report_renders():
     rows, summaries = analyze(ITEMS, now=NOW)
     html = render_html(summaries, rows, {"subtitle": "test"})
     assert "Sample Neobank A" in html and "Breakout videos" in html
+
+
+def test_own_channel_by_handle_when_scraper_returns_channel_id_url():
+    item = {"title": "t", "viewCount": 10, "channelName": "Linked Helper",
+            "channelUrl": "https://www.youtube.com/channel/UCsSV9at7cPszVfPcAdVXMyQ"}
+    _, s = analyze([item], now=NOW, own_channel_urls=["https://www.youtube.com/@LinkedHelper"])
+    assert s[0]["is_own_channel"]
+    _, s = analyze([item], now=NOW, own_channel_urls=["https://www.youtube.com/@Expandi"])
+    assert not s[0]["is_own_channel"]
