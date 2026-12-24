@@ -1,5 +1,30 @@
 # Competitor YouTube Content Monitor (Apify Actor)
 
+## So what
+
+**Linked Helper is the only brand in its category whose best-performing YouTube videos carry its own positioning.** Four of its safety-themed videos reach 1.5–6.6× the channel median, and its top video is about safety. It also has the highest median engagement of the five channels (2.8%). Competitors' top videos sell something else: Expandi's are lead-gen strategy pieces, and Waalaxy's and Skylead's are generic LinkedIn how-tos (Waalaxy's #1 video is a Google AdSense tutorial).
+
+Meanwhile, every competitor moved to AI/MCP content in the last six months. 14 such videos average 0.46× their channel's median, with zero breakouts.
+
+**Recommendation:** lead with "scale outreach without risking your account", and build a series of safety-tested tool comparisons, a slot no competitor holds yet.
+
+| | |
+|---|---|
+| Market | LinkedIn automation for B2B outreach (US/EU) |
+| Channels | Linked Helper, Waalaxy, Expandi, Dux-Soup, Skylead |
+| Data | 99 videos, latest 20 per channel, run of 21 Dec 2026 |
+| My role | Built the Actor, analysed the output, wrote the battlecard and messaging |
+
+- [Insights](docs/insights.md): 7 findings, each with its number and caveats
+- [Battlecard](docs/battlecard.md): Linked Helper vs Waalaxy and Expandi, with objection handling
+- [Messaging recommendation](docs/messaging-recommendation.md): what to publish next and how to measure it
+
+*Directional: one run, 20 videos per channel, Shorts excluded. Channels are compared by views per day and by views relative to each channel's own median, because the "latest 20 videos" cover very different time spans.*
+
+![Battlecard preview](docs/battlecard.png)
+
+## The Actor
+
 An Apify Actor that benchmarks competitors' YouTube channels and answers the questions a growth or product marketer actually asks:
 
 - Who gets the most views per video, and who gets the most **engagement**?
@@ -99,7 +124,7 @@ A run of 5 channels × 20 videos = 100 videos. At the scraper's Free-plan price 
 | Dux-Soup | 5,000 | 84 | 0.6% | 0.9 |
 | Skylead | 865 | 44 | 0.1% | 0.1 |
 
-**What the data says**
+**What the data says** (raw run; the age-adjusted analysis is in [docs/insights.md](docs/insights.md))
 
 1. **YouTube is an under-used channel in this category.** No one publishes more than about once a week, and median views are in the hundreds. A competitor that commits to video has little competition there.
 2. **Search-intent topics beat product tutorials by an order of magnitude.** Expandi's "12 B2B Lead Gen Strategies for 2026" got 12.8k views against a channel median of 341 (37×). Skylead's "7 Ways to Get LinkedIn Premium Free" got 63k against a median of 44.
